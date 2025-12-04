@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-
+import 'profile_page.dart';
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -36,9 +36,15 @@ class HomePage extends StatelessWidget {
             title: Text("Home"),
           ),
           ListTile(
-            onTap: () {},
-            leading: Icon(Icons.person),
-            title: Text("Profile"),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ProfilePage()),
+              );
+            },
+            leading: const Icon(Icons.person),
+            title: const Text("Profile"),
           ),
         ],
       ),
@@ -123,15 +129,6 @@ class HomePage extends StatelessWidget {
           ),
         ),
       ),
-
-
-
-
-
-
-
-
-
     );
   }
 }
